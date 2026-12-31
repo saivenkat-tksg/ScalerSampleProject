@@ -6,6 +6,10 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
+# Install libraries first, so Docker can cache this layer
+COPY devops-task-board/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
 COPY devops-task-board/ ./
 
 # Numeric non-root user, so Kubernetes runAsNonRoot can verify it
