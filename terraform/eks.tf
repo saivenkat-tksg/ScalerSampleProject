@@ -31,7 +31,7 @@ module "eks" {
   eks_managed_node_groups = {
     default = {
       ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = ["t3.medium"]
+      instance_types = ["c7i-flex.large"]
       min_size       = 2
       desired_size   = 2
       max_size       = 3
