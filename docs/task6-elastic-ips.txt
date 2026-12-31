@@ -1,0 +1,2 @@
+﻿PS> aws ec2 describe-addresses --region ap-south-1 --query "Addresses[].PublicIp"
+[]
