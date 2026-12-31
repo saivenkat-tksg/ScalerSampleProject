@@ -1,0 +1,45 @@
+﻿# Task 4 validation
+
+PS> kubectl get pods,svc,hpa,networkpolicy -n task-board
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/task-board-c654bd4d9-9nlb6   1/1     Running   0          14m
+pod/task-board-c654bd4d9-jqc4t   1/1     Running   0          13m
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+service/task-board   ClusterIP   172.20.208.162   <none>        80/TCP    35m
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/task-board   Deployment/task-board   cpu: 1%/60%   2         5         2          35m
+
+NAME                                               POD-SELECTOR     AGE
+networkpolicy.networking.k8s.io/allow-database     app=task-board   10m
+networkpolicy.networking.k8s.io/allow-dns          app=task-board   28m
+networkpolicy.networking.k8s.io/allow-from-tools   app=task-board   28m
+networkpolicy.networking.k8s.io/default-deny-all   <none>           28m
+
+PS> kubectl logs pod/task-board-c654bd4d9-9nlb6 -n task-board --tail=25
+2026-12-31 12:20:01,591 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:08,842 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:20:11,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:18,839 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:20:21,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:28,838 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:20:31,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:38,839 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:20:41,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:48,837 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:20:51,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:20:58,839 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:01,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:08,838 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:11,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:18,837 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:21,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:28,839 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:31,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:38,838 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:41,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:48,837 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:21:51,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
+2026-12-31 12:21:58,837 INFO 10.0.1.110 "GET /readyz HTTP/1.1" 200 -
+2026-12-31 12:22:01,590 INFO 10.0.1.110 "GET /healthcheck HTTP/1.1" 200 -
