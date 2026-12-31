@@ -1,0 +1,7 @@
+# Exclude everything except the application
+**
+!devops-task-board/
+!devops-task-board/**
+**/__pycache__
+**/*.pyc
+**/.env
