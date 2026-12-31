@@ -19,3 +19,12 @@ variable "my_ip_cidr" {
 }
 
 
+variable "node_instance_type" {
+  type    = string
+  default = "c7i-flex.large"
+}
+
+variable "db_instance_class" {
+  type    = string
+  default = "db.t3.micro"
+}
