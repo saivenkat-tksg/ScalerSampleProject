@@ -1,0 +1,77 @@
+# 1. Block all traffic in the namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: task-board
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# 2. Allow requests from the tools namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-from-tools
+  namespace: task-board
+spec:
+  podSelector:
+    matchLabels:
+      app: task-board
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: tools
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+# 3. Allow DNS lookups
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: task-board
+spec:
+  podSelector:
+    matchLabels:
+      app: task-board
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+# 4. Allow the database subnets
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-database
+  namespace: task-board
+spec:
+  podSelector:
+    matchLabels:
+      app: task-board
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.0.21.0/24
+        - ipBlock:
+            cidr: 10.0.22.0/24
+      ports:
+        - protocol: TCP
+          port: 5432
